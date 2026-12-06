@@ -34,7 +34,13 @@ struct dynamic_manager_state {
 	struct ksu_manager_entry entries[KSU_MAX_DYNAMIC_MANAGERS];
 };
 
-static DEFINE_RWLOCK(dynamic_manager_lock);
+static rwlock_t dynamic_manager_lock;
+static int __init dynamic_manager_lock_init(void)
+{
+	rwlock_init(&dynamic_manager_lock);
+	return 0;
+}
+early_initcall(dynamic_manager_lock_init);
 static DEFINE_MUTEX(dynamic_manager_update_lock);
 bool dynamic_manager_enabled = false;
 static struct ksu_manager_entry dynamic_managers[KSU_MAX_DYNAMIC_MANAGERS];
